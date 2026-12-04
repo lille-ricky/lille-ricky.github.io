@@ -567,11 +567,11 @@
     if (where.length > 44) where = '...' + where.slice(-41);
 
     const T = FR ? {
-      sub: '404 // PAGE INTROUVABLE',
+      sub: '404 // JE VOUS AI DIT DE NE PAS TOUCHER N\'IMPORTE OU !',
       lines: ["! Opérateur ?! Opéraaateur !", "Signal perdu. La page demandée n'est pas à ces coordonnées!", "Mission échouée... mais ce n'est qu'une 404. Soit le lien est faux, soit la page a été déplacée hors de la zone.", "Mei Ling vous dirait de sauvegarder votre progression. Je n'ai pas d'état, alors on rentre à la base. Continuer ?"],
       go: ['CONTINUER', 'CONTINUE (EN)']
     } : {
-      sub: '404 // PAGE NOT FOUND',
+      sub: '404 // WHY DID YOU DO THAT?!',
       lines: ["! Operative?! Operaaative!", "Signal lost. The page you requested isn't at these coordinates!", "Mission failed... but it's only a 404. Either the link is wrong or the page was moved out of the zone.", "Mei Ling would tell you to save your progress. I'm stateless, so let's just take you back to base. Continue?"],
       go: ['CONTINUE', 'CONTINUER (FR)']
     };
