@@ -79,11 +79,11 @@ if (kb) {
   const T = FR ? {
     nf: 'commande introuvable', nodir: 'dossier introuvable', nofile: 'fichier introuvable', notdir: "n'est pas un dossier", isdir: 'est un dossier',
     nopage: 'pas de page ici, essaie : open siam', nogame: 'jeu introuvable, essaie : play siam ou play tron', open: 'ouverture de', run: 'lancement de', bin: 'exécutable, lance-le avec ./play ou play',
-    help: [['help', 'liste les commandes'], ['ls [dossier]', 'liste le contenu'], ['cd <dossier>', 'change de dossier'], ['pwd', 'dossier courant'], ['tree', 'arbre et liens GitHub'], ['cat <fichier>', 'lit un fichier'], ['open [cible]', 'ouvre la page GitHub'], ['play <jeu>', 'lance siam ou tron'], ['cv', 'ouvre le CV'], ['codec', 'rejoue la transmission'], ['clear', 'efface l\'écran']]
+    help: [['help', 'liste les commandes'], ['ls [dossier]', 'liste le contenu'], ['cd <dossier>', 'change de dossier'], ['pwd', 'dossier courant'], ['tree', 'arbre et liens GitHub'], ['cat <fichier>', 'lit un fichier'], ['open [cible]', 'ouvre la page GitHub'], ['play <jeu>', 'lance siam ou tron'], ['codec', 'rejoue la transmission'], ['clear', 'efface l\'écran']]
   } : {
     nf: 'command not found', nodir: 'no such directory', nofile: 'no such file', notdir: 'not a directory', isdir: 'is a directory',
     nopage: 'no page here, try: open siam', nogame: 'game not found, try: play siam or play tron', open: 'opening', run: 'launching', bin: 'executable, run it with ./play or play',
-    help: [['help', 'list commands'], ['ls [dir]', 'list contents'], ['cd <dir>', 'change directory'], ['pwd', 'working directory'], ['tree', 'tree with GitHub links'], ['cat <file>', 'read a file'], ['open [target]', 'open the GitHub page'], ['play <game>', 'run siam or tron'], ['cv', 'open the CV'], ['codec', 'replay the transmission'], ['clear', 'clear the screen']]
+    help: [['help', 'list commands'], ['ls [dir]', 'list contents'], ['cd <dir>', 'change directory'], ['pwd', 'working directory'], ['tree', 'tree with GitHub links'], ['cat <file>', 'read a file'], ['open [target]', 'open the GitHub page'], ['play <game>', 'run siam or tron'], ['codec', 'replay the transmission'], ['clear', 'clear the screen']]
   };
   const tty = $('#log'), cmd = $('#cmd'), ps = $('#ps');
   const slug = s => s.toLowerCase().replace(/-+/g, '-').replace(/^-|-$/g, '');
@@ -94,12 +94,11 @@ if (kb) {
     if (db) ch.play = { t: 'exec', v: () => program(db.dataset.t, db.dataset.demo) };
     projects[slug(repo.split('/').pop())] = { d: 1, repo, ch };
   });
-  const acts = $$('#top .acts a');
+  const social = k => $(`#contact a[href*="${k}"]`).href;
   const ROOT = {
     d: 1, ch: {
       [PD]: { d: 1, ch: projects },
-      [LD]: { d: 1, ch: { github: { t: 'link', v: acts[1].href }, linkedin: { t: 'link', v: acts[2].href }, goodreads: { t: 'link', v: $('a[href*="goodreads"]').href } } },
-      'cv.pdf': { t: 'link', v: acts[0].href },
+      [LD]: { d: 1, ch: { github: { t: 'link', v: social('github.com') }, linkedin: { t: 'link', v: social('linkedin.com') }, goodreads: { t: 'link', v: social('goodreads.com') } } },
       'email.txt': { t: 'text', v: $('#mail').dataset.m }
     }
   };
@@ -224,7 +223,7 @@ if (kb) {
       put(`${T.run} ${esc(r.parts[r.parts.length - 1])}…`);
       g.v();
     },
-    cv() { launch(ROOT.ch['cv.pdf'].v) }
+    cv() { err(root.lang === 'fr' ? '404 : n\'appuyez pas ici.' : '404: do not touch.') }
   };
   C.run = C.play;
   const local = name => {
@@ -306,7 +305,7 @@ const D = isFr ? {
     projects: { say: ["Cinq opérations au dossier : Memory Game et Sokoban en Java, un rapport de plus court chemin en Python et LaTeX, et deux jeux en JavaScript, Tron et Siam.", K("Les deux jeux se lancent directement dans ce terminal : tapez play siam ou play tron une fois la transmission terminée. Chaque dossier de ~/projets mène à sa page GitHub.", "Les deux jeux sont jouables : touchez Jouer sur leur carte, plus bas. Chaque projet renvoie à sa page GitHub.")], next: 'hub' },
     skills: { say: ["L'arme principale : Java, appuyé par Python, C et JavaScript.", "Côté web : HTML, CSS, React et Node.js. Données : PostgreSQL et SQL. Systèmes : Linux, shell, Docker et Git."], next: 'hub' },
     exp: { say: ["Avant ça : Carrefour City depuis avril 2023, et Just Eat France de mai 2021 à janvier 2023, où il est devenu capitaine d'équipe en mars 2022.", "Il a aussi traduit bénévolement pour Traducteurs Sans Frontières (à ne pas confondre avec Militaires Sans Frontiéres heh, je ne suis pas Big Boss), en cinq langues. Niveau d'anglais : C1."], next: 'hub' },
-    contact: { say: ["Point d'extraction : le bouton CV ci-dessus, puis GitHub et LinkedIn. L'adresse e-mail se trouve dans la section contact, en bas de page.", "Enrik est à l'écoute d'opportunités professionnelles en informatique. Un message ne restera pas sans réponse."], next: 'hub' },
+    contact: { say: ["Point d'extraction : GitHub, LinkedIn et l'adresse e-mail se trouvent dans la section contact, en bas de page.", "Enrik est à l'écoute d'opportunités professionnelles en informatique. Un message ne restera pas sans réponse."], next: 'hub' },
     off: { say: ["En dehors du service ? Oh, vous avez ouvert le dossier que j'espérais.", "Je vous préviens : j'ai tendance à radoter. C'est un truc d'Otacon."], next: 'duty' },
     real: { say: ["Test légitime. Je suis un script qui tourne dans votre navigateur : pas de serveur, pas de modèle de langage, juste du HTML, du CSS et du JavaScript écrits par moi euh, Enrik je veux dire.", "Chaque réplique a été écrite à la main. Si je lui ressemble un peu, c'est voulu."], next: 'personal' },
     langs: { say: ["Au dossier : anglais C1, italien B2, espagnol B2. En tant que traducteur bénévole, il a aussi travaillé entre l'anglais, le français, l'italien, le bulgare et l'albanais."], next: 'personal' },
@@ -345,7 +344,7 @@ const D = isFr ? {
     projects: { say: ["Five operations on file: Memory Game and Sokoban in Java, a shortest-path report in Python and LaTeX, and two JavaScript games, Tron and Siam.", K("Both games run right here in this terminal: type play siam or play tron once we're done. Every folder in ~/projects leads to its GitHub page.", "Both games are playable: tap Play on their card further down. Every project links to its GitHub page.")], next: 'hub' },
     skills: { say: ["Main weapon: Java, backed by Python, C and JavaScript.", "On the web side: HTML, CSS, React and Node.js. Data: PostgreSQL and SQL. Systems: Linux, shell, Docker and Git."], next: 'hub' },
     exp: { say: ["Before this: Carrefour City since April 2023, and Just Eat France from May 2021 to January 2023, where he made team captain in March 2022.", "He also volunteered as a translator for Translators Without Borders (not to be confused with the Army Without Borders haha), in five languages. English level: C1."], next: 'hub' },
-    contact: { say: ["Extraction point: the CV button above, plus GitHub and LinkedIn. The email address is in the contact section at the bottom of the page.", "Enrik is on the lookout for professional opportunities in computer science. A message won't go unanswered."], next: 'hub' },
+    contact: { say: ["Extraction point: GitHub, LinkedIn and the email address are all in the contact section at the bottom of the page.", "Enrik is on the lookout for professional opportunities in computer science. A message won't go unanswered."], next: 'hub' },
     off: { say: ["Off duty? Oh, you've opened the file I was hoping you'd open.", "Fair warning: I tend to ramble. It's an Otacon thing."], next: 'duty' },
     real: { say: ["Fair test. I'm a script running in your browser: no server, no language model, just HTML, CSS and JavaScript that I, uh, Enrik, wrote himself.", "Every line I say was written by hand. If I sound a bit like him, that's by design."], next: 'personal' },
     langs: { say: ["On file: English C1, Italian B2, Spanish B2. As a volunteer translator he has also worked between English, French, Italian, Bulgarian and Albanian."], next: 'personal' },
@@ -390,7 +389,7 @@ async function type(el, text) {
   for (let i = 1; i <= text.length; i++) {
     el.textContent = text.slice(0, i);
     if (cx.line || cx.skip) { el.textContent = text; break }
-    await wait(14);
+    await wait(36 + (/[.!?…]/.test(text[i - 1]) ? 170 : /[,;:]/.test(text[i - 1]) ? 70 : 0));
     scrollEnd();
   }
 }
@@ -408,7 +407,7 @@ async function say(text) {
   await type(s, text);
   d.classList.remove('typing');
   scrollEnd();
-  await pause(320);
+  await pause(550);
 }
 
 function echo(text) {
@@ -420,7 +419,6 @@ function echo(text) {
 }
 
 async function ask(labels) {
-  await pause(Math.min(1800, 700 + cx.lastLen * 8));
   return new Promise(res => {
     if (cx.skip) return res(-1);
     const box = addLine('opts');
@@ -551,7 +549,7 @@ function finish() {
   finished = true;
   root.classList.add('go');
   decode();
-  setTimeout(autoCodec, 2700);
+  setTimeout(autoCodec, 1500);
   boot.classList.add('off');
   boot.addEventListener('transitionend', () => boot.remove(), { once: true });
   setTimeout(() => boot.remove(), 900);

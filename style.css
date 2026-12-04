@@ -225,13 +225,6 @@ p.m {
     max-width: 60ch
 }
 
-.acts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .6rem;
-    margin-bottom: .4rem
-}
-
 .caret {
     display: inline-block;
     width: .6em;
@@ -1244,4 +1237,35 @@ html.kb .hero.running {
 
 .qt cite::before {
     content: "- "
+}
+
+@media (max-width: 720px) {
+    html:not(.kb) .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: 560px
+    }
+
+    html:not(.kb) .out {
+        flex: 1;
+        display: flex;
+        padding: 1.25rem 1rem
+    }
+
+    html:not(.kb) .txt {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: none
+    }
+
+    html:not(.kb) #codec {
+        margin-top: auto;
+        width: 100%
+    }
+
+    html:not(.kb) .ph {
+        top: 44%
+    }
 }

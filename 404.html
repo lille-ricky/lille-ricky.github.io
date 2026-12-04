@@ -319,7 +319,7 @@
       overflow-wrap: anywhere
     }
 
-    .acts {
+    .choices {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -506,7 +506,7 @@
       <h1>MISSION FAILED</h1>
       <p class="sub" id="sub">404 // PAGE NOT FOUND</p>
       <div id="codec"></div>
-      <div class="acts" id="acts">
+      <div class="choices" id="acts">
         <a class="b p" href="/en.html"><span class="k">[1]</span>CONTINUE</a>
         <a class="b" href="/index.html"><span class="k">[2]</span>CONTINUER (FR)</a>
       </div>
@@ -625,7 +625,7 @@
             r.sd.textContent = full.slice(0, i);
             r.sr.textContent = full.slice(i);
             if (fast) { r.sd.textContent = full; r.sr.textContent = ''; break }
-            await wait(16);
+            await wait(32 + (/[.!?…]/.test(full[i - 1]) ? 150 : /[,;:]/.test(full[i - 1]) ? 60 : 0));
           }
         }
         if (r.post !== undefined) {
@@ -636,7 +636,7 @@
           r.sd.append(r.pre, code, r.post);
         }
         r.d.classList.remove('cur');
-        if (!reduce) await wait(fast ? 60 : 420);
+        if (!reduce) await wait(fast ? 60 : 520);
       }
     }
     play();
