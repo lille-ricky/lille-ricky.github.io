@@ -3,266 +3,653 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 // Lost in the Void</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 // Mission Failed</title>
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23ff2a2a'>%23</text></svg>">
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23ff2a2a'>!</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-void: #04050a;
-      --bg-card: rgba(15, 16, 19, 0.78);
-      --border-dim: rgba(255, 255, 255, 0.1);
-      --border-bright: rgba(255, 42, 42, 0.45);
-      --text-main: #f0f4f8;
-      --text-muted: #9aa8b6;
-      --accent-red: #ff2a2a;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --bg: #050505;
+      --panel: #0b0808;
+      --line: #2a1414;
+      --edge: #3f1a1a;
+      --red: #ff2a2a;
+      --tx: #e8e3e3;
+      --mut: #8a8282;
+      --f: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
-      padding: 0;
+      padding: 0
     }
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-void);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      overflow: hidden;
-      position: relative;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      background: radial-gradient(70% 55% at 50% 40%, rgba(255, 42, 42, .14), transparent), var(--bg);
+      color: var(--tx);
+      font: 400 14px/1.7 var(--f);
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden
     }
 
-    /* Deep Space Nebula & Galaxy Backdrop */
-    .galaxy-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background:
-        radial-gradient(ellipse at 20% 25%, rgba(88, 28, 135, 0.35) 0%, transparent 55%),
-        radial-gradient(ellipse at 80% 75%, rgba(29, 78, 216, 0.28) 0%, transparent 55%),
-        radial-gradient(circle at 50% 50%, rgba(255, 42, 42, 0.1) 0%, transparent 65%),
-        linear-gradient(160deg, #030408 0%, #090b16 50%, #05060c 100%);
-    }
-
-    /* Multi-layer CSS Starfield */
-    .stars,
-    .stars::after {
+    body::after {
       content: "";
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 2px;
-      height: 2px;
-      background: transparent;
-      border-radius: 50%;
-      z-index: 1;
-      box-shadow:
-        12vw 18vh #fff, 24vw 72vh #cbd5e1, 38vw 14vh #fff, 52vw 84vh #93c5fd,
-        67vw 22vh #fff, 81vw 64vh #fde047, 91vw 31vh #fff, 15vw 88vh #e2e8f0,
-        44vw 49vh #fff, 73vw 91vh #fff, 8vw 42vh #93c5fd, 59vw 11vh #fff,
-        86vw 85vh #fff, 31vw 33vh #fde047, 95vw 12vh #fff, 49vw 66vh #cbd5e1,
-        19vw 55vh #fff, 63vw 44vh #fff, 77vw 15vh #93c5fd, 5vw 76vh #fff;
-      animation: twinkle 5s ease-in-out infinite alternate;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px)
     }
 
-    .stars::after {
-      width: 3px;
-      height: 3px;
-      box-shadow:
-        10vw 30vh rgba(255, 255, 255, 0.8), 29vw 81vh rgba(147, 197, 253, 0.9),
-        47vw 25vh rgba(255, 255, 255, 0.85), 69vw 58vh rgba(253, 224, 71, 0.75),
-        84vw 19vh rgba(255, 255, 255, 0.9), 21vw 11vh rgba(255, 255, 255, 0.7),
-        56vw 73vh rgba(147, 197, 253, 0.8), 92vw 52vh rgba(255, 255, 255, 0.85);
-      animation-delay: 2.5s;
+    a {
+      color: inherit
     }
 
-    @keyframes twinkle {
-      0% { opacity: 0.45; }
-      100% { opacity: 1; }
+    :focus-visible {
+      outline: 1px solid var(--red);
+      outline-offset: 3px
     }
 
-    /* Card Container */
-    .void-card {
+    #flash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--red);
+      pointer-events: none;
+      opacity: 0;
+      animation: flash .7s ease-out
+    }
+
+    @keyframes flash {
+      0% {
+        opacity: .4
+      }
+
+      100% {
+        opacity: 0
+      }
+    }
+
+    .win {
+      position: relative;
+      overflow: hidden;
+      width: min(760px, 100%);
+      border: 1px solid #4a1d1d;
+      background: linear-gradient(160deg, rgba(255, 42, 42, .09), transparent 60%), var(--panel)
+    }
+
+    .bar {
       position: relative;
       z-index: 2;
-      max-width: 540px;
-      width: 100%;
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-dim);
-      border-top: 2px solid var(--accent-red);
-      border-radius: 4px;
-      padding: 2.5rem 2rem;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .5rem .9rem;
+      border-bottom: 1px solid var(--edge);
+      background: rgba(255, 42, 42, .06);
+      color: var(--mut);
+      font-size: 12px
     }
 
-    .status-bar {
+    .bar span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      opacity: .7
+    }
+
+    .bar span:nth-child(n+2) {
+      background: none;
+      border: 1px solid var(--mut);
+      opacity: .6
+    }
+
+    .bar em {
+      margin-left: .5rem;
+      font-style: normal;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .ph {
+      position: absolute;
+      z-index: 0;
+      left: 0;
+      right: 0;
+      top: 50%;
+      width: max-content;
+      margin: 0 auto;
+      transform: translateY(-50%);
+      font: inherit;
+      font-size: min(calc((min(100vw, 760px) - 3rem)/43.2), 7px);
+      line-height: 1;
+      white-space: pre;
+      color: #ff3b3b;
+      opacity: .3;
+      text-shadow: 0 0 8px rgba(255, 42, 42, .35);
+      pointer-events: none;
+      user-select: none;
+      animation: flick 1.2s steps(1) both, glitch 5s steps(1) 1.4s infinite
+    }
+
+    #rot {
+      color: #ffd9d9
+    }
+
+    @keyframes flick {
+      0% {
+        opacity: 0
+      }
+
+      15% {
+        opacity: .5
+      }
+
+      30% {
+        opacity: .05
+      }
+
+      45% {
+        opacity: .4
+      }
+
+      60% {
+        opacity: .1
+      }
+
+      100% {
+        opacity: .3
+      }
+    }
+
+    @keyframes glitch {
+
+      0%,
+      90%,
+      100% {
+        translate: 0 0
+      }
+
+      91% {
+        translate: -5px 0
+      }
+
+      93% {
+        translate: 6px 0
+      }
+
+      95% {
+        translate: -2px 0
+      }
+
+      97% {
+        translate: 0 0
+      }
+    }
+
+    .in {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 1rem;
+      justify-items: center;
+      text-align: center;
+      padding: 1.25rem 1.25rem 1.5rem
+    }
+
+    .tags {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      margin-bottom: 1.5rem;
+      gap: .75rem;
+      flex-wrap: wrap;
+      width: 100%;
+      font-size: 11px;
+      letter-spacing: .06em
     }
 
     .tag {
-      color: var(--accent-red);
-      background: rgba(255, 42, 42, 0.1);
-      padding: 0.25rem 0.55rem;
-      border-radius: 2px;
-      font-weight: 700;
+      color: var(--red);
+      border: 1px solid #5a2323;
+      background: rgba(255, 42, 42, .08);
+      padding: .05rem .6rem
     }
 
-    .coords {
-      color: var(--text-muted);
+    .sig {
+      color: var(--mut)
     }
 
-    /* Floating Confused Blitzcrank */
-    .blitz-wrapper {
-      margin: 0.5rem auto 1.5rem;
-      width: 170px;
-      height: 170px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: floatZeroG 4.5s ease-in-out infinite;
+    h1 {
+      font-size: clamp(1.8rem, 8vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: .1em;
+      color: var(--red);
+      text-shadow: 0 0 22px rgba(255, 42, 42, .55), 0 2px 0 #000;
+      opacity: 0;
+      animation: slam .5s cubic-bezier(.2, 1.3, .4, 1) .35s forwards
     }
 
-    .blitz-wrapper img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.35));
-    }
-
-    @keyframes floatZeroG {
-      0%, 100% {
-        transform: translateY(0px) rotate(-3deg);
+    @keyframes slam {
+      from {
+        opacity: 0;
+        transform: scale(1.7)
       }
+
+      to {
+        opacity: 1;
+        transform: scale(1)
+      }
+    }
+
+    .sub {
+      color: var(--tx);
+      text-shadow: 0 1px 6px #000;
+      letter-spacing: .08em;
+      font-size: 13px
+    }
+
+    #codec {
+      width: 100%;
+      text-align: left;
+      background: rgba(5, 5, 5, .84);
+      border-left: 2px solid var(--red);
+      padding: .6rem .85rem;
+      font-size: 13px;
+      line-height: 1.55;
+      display: grid;
+      gap: .35rem;
+      min-height: 3rem
+    }
+
+    .ln {
+      visibility: hidden
+    }
+
+    .ln b {
+      color: var(--red);
+      font-weight: 700
+    }
+
+    .ln .r {
+      visibility: hidden
+    }
+
+    .ln.cur .d::after {
+      content: "";
+      display: inline-block;
+      width: .55em;
+      height: 1em;
+      margin-left: 2px;
+      background: var(--red);
+      vertical-align: text-bottom;
+      animation: blink 1s steps(1) infinite
+    }
+
+    @keyframes blink {
       50% {
-        transform: translateY(-12px) rotate(4deg);
+        opacity: 0
       }
     }
 
-    .error-code {
-      font-family: var(--font-mono);
-      font-size: 3.25rem;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.04em;
-      background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.75rem;
+    .bang {
+      font-style: normal;
+      font-weight: 700;
+      color: #050505;
+      background: var(--red);
+      padding: 0 .5em;
+      margin-right: .6rem;
+      display: inline-block
     }
 
-    .quote-box {
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      color: #fde047;
-      margin-bottom: 0.75rem;
-      font-weight: 600;
+    .ln code {
+      font: inherit;
+      color: var(--red);
+      overflow-wrap: anywhere
     }
 
-    .sub-desc {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-    }
-
-    .actions {
+    .acts {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      justify-content: center;
+      gap: .6rem
     }
 
-    .btn {
+    .b {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
+      gap: .6rem;
+      border: 1px solid var(--line);
+      background: rgba(5, 5, 5, .7);
+      color: var(--tx);
+      font: inherit;
+      padding: .5rem 1rem;
+      min-height: 44px;
       text-decoration: none;
-      border-radius: 2px;
-      transition: all 0.2s ease;
+      cursor: pointer;
+      transition: border-color .15s, color .15s
     }
 
-    .btn-primary {
-      background: var(--accent-red);
-      color: #fff;
-      font-weight: 700;
-      border: 1px solid var(--accent-red);
-      box-shadow: 0 0 16px rgba(255, 42, 42, 0.35);
+    .b:hover {
+      border-color: var(--red);
+      color: var(--red)
     }
 
-    .btn-primary:hover {
-      background: #ff4d4d;
-      transform: translateY(-1px);
+    .b.p {
+      background: var(--red);
+      border-color: var(--red);
+      color: #050505;
+      font-weight: 700
     }
 
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-main);
-      border: 1px solid var(--border-dim);
+    .b.p:hover {
+      background: transparent;
+      color: var(--red)
     }
 
-    .btn-outline:hover {
-      border-color: var(--accent-red);
-      color: var(--accent-red);
-      transform: translateY(-1px);
+    .k {
+      display: none;
+      opacity: .7
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .stars, .stars::after, .blitz-wrapper {
+    #crosshair {
+      display: none
+    }
+
+    @media(hover:hover) and (pointer:fine) {
+
+      html,
+      body,
+      a,
+      button {
+        cursor: none !important
+      }
+
+      .k {
+        display: inline
+      }
+
+      #crosshair {
+        display: block;
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0;
+        transition: opacity .15s
+      }
+
+      #crosshair.on {
+        opacity: 1
+      }
+
+      #crosshair::before,
+      #crosshair::after {
+        content: "";
+        position: absolute;
+        background: rgba(255, 42, 42, .25)
+      }
+
+      #crosshair::before {
+        left: 0;
+        width: 100%;
+        height: 1px;
+        top: var(--my, 50vh)
+      }
+
+      #crosshair::after {
+        top: 0;
+        height: 100%;
+        width: 1px;
+        left: var(--mx, 50vw)
+      }
+
+      #reticle {
+        position: absolute;
+        top: var(--my, 50vh);
+        left: var(--mx, 50vw);
+        width: 22px;
+        height: 22px;
+        transform: translate(-50%, -50%)
+      }
+
+      #reticle::before,
+      #reticle::after {
+        content: "";
+        position: absolute;
+        background: var(--red);
+        border: 1px solid var(--bg);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, .85);
+        box-sizing: content-box
+      }
+
+      #reticle::before {
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        transform: translateY(-50%)
+      }
+
+      #reticle::after {
+        left: 50%;
+        top: 0;
+        height: 100%;
+        width: 2px;
+        transform: translateX(-50%)
+      }
+
+      #coords {
+        position: absolute;
+        top: var(--my, 50vh);
+        left: var(--mx, 50vw);
+        transform: translate(12px, -20px);
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--red);
+        letter-spacing: .05em;
+        white-space: nowrap;
+        text-shadow: 0 0 6px rgba(255, 42, 42, .5)
+      }
+    }
+
+    @media(max-width:520px) {
+      .tags {
+        justify-content: center
+      }
+
+      .in {
+        padding: 1rem 1rem 1.25rem
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      #flash {
+        display: none
+      }
+
+      .ph {
+        animation: none
+      }
+
+      h1 {
         animation: none;
+        opacity: 1
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="galaxy-bg"></div>
-  <div class="stars"></div>
-
-  <main class="void-card">
-    <div class="status-bar">
-      <span class="tag">{ HTTP 404 // LOST IN SPACE }</span>
-      <span class="coords">[ SECTOR: UNKNOWN ]</span>
-    </div>
-
-    <div class="blitz-wrapper">
-      <img src="assets/huh_404.png" onerror="this.onerror=null; this.src='/assets/huh_404.png';" alt="Confused Blitzcrank Question Mark">
-    </div>
-
-    <div class="error-code">404</div>
-    <p class="quote-box">"Beep boop... I'm lost. Rocket Grab missed the target."</p>
-    <p class="sub-desc">
-      Cette page a dérivé hors de la galaxie (ou n'a jamais existé).<br>
-      You've drifted into deep space — let's pull you back to base.
-    </p>
-
-    <div class="actions">
-      <a href="/index.html" class="btn btn-primary">→ [ RETOUR ACCUEIL FR ]</a>
-      <a href="/en.html" class="btn btn-outline">→ [ BACK HOME EN ]</a>
+  <div id="flash"></div>
+  <div id="crosshair"><span id="coords">[ 0000 , 0000 ]</span>
+    <div id="reticle"></div>
+  </div>
+  <main class="win">
+    <div class="bar"><span></span><span></span><span></span><em>enrik@lille:~ // signal-lost</em></div>
+    <pre class="ph" aria-hidden="true"><span id="rot"></span>
+<span id="bod"></span></pre>
+    <div class="in">
+      <div class="tags"><span class="tag">{ HTTP 404 // MISSION FAILED }</span><span class="sig">[ SIGNAL: LOST ]</span>
+      </div>
+      <h1>MISSION FAILED</h1>
+      <p class="sub" id="sub">404 // PAGE NOT FOUND</p>
+      <div id="codec"></div>
+      <div class="acts" id="acts">
+        <a class="b p" href="/en.html"><span class="k">[1]</span>CONTINUE</a>
+        <a class="b" href="/index.html"><span class="k">[2]</span>CONTINUER (FR)</a>
+      </div>
     </div>
   </main>
+  <script>
+    const $ = s => document.querySelector(s);
+    const PORTRAIT = ["                              .       ...:::;*%%%%%%??*;.", "                             :++....:;?%S########S%*;:..", "                 .:;;;;;;;;;:+%?;*SS#####@@#%?;:::..", "          .;++***?%SSSSS?***+;+?+:::::::::::...", "      .;**?#@@@@@@#SS%?*;..  .*%?;.", "      .+?%%%%%%%%?+:..    ...;?%?*+;:;++;;;.", "             ..      .:;;;;;*?%SSSS%?**?%SS?+;:", "                   .;+*%%*+?SSSSSSSSS%**?SSSSS?+;.", "                 .;*%S%?**%SSSSSSSSSSSS?*?%SSS%%?+:", "                :*?%SS%**%SSSSS####SSS#S?*%SSSSSS%*:", "               :*%SS%%?+?SSSSS####SSSSSSS??%SSSSSS%*:", "              .*%%SSS%**%SSS##########SSSS?*%SSSSSS%*.", "             .;?%SSSS%+*SSSSSSSS##SSSSSSSS?+?SS%SSSS%+.", "             .*%%%SSS%+*%SSSSSSSSSSSSSSSSS%*+*?%SSSSS?;.", "            .;?%%%SS%?*?%%S%%??*******++**?*+;;***+**+;.", "            .+%%%%%%?;;++++;:..:;****+::+**+;;*%?;;;;+*+;::...", "            .+?%?+++;;;:;::....:;?##@%;+?*;:..;**;::+;;+*+;::..", "          ...:;;:.:;;;:;+++**????%#S#S%%%?**;:.;**:.;+*%%?+;:::.", "          ::....::....;+%#@@@@#@@@@##S%???%%%++?%*:..?@@S*++;;;:.", "           ...:?%;..:;*S#@@@@@######%?*****?%??##*. .+%%S%*++;;;:::.", "           ...:*?*;;**%#@@@@@@@#SSS%?******?%%*+%%; .;+;???%%+;::.::.", "      .       .:*%*++*S#@@@@@###SS%********?%?:;%%;.:+++?**S#*;+;..:.", " ..  .:. ..:.. :+?**+*S#@@@@#SSSS%?*********??;;*?+::*SS#??%%?**+;:.", "..    .  .:;...:++;;+?####SSSSSSS%?*********?%?;::+??????*+;+**;;;:...", "  ........::.;*+:...;?SSSSSSSSSSS%?**++*****?%%?;..:+*?S*;++;+??+;;;:.", "  :+:.   .;;;:::.:;:;?SSSSSSSSSSSS?**++*****?%%%?;..:+*S%**?%##%*;;;;:.", "......   .;;::..:::;*???%SSSS%%SSS%********??%%%%*:.:+*%%*?SSSS?****+;.", "  .  .:;:..:..  ....:;++***+;;;?SS%*+*******?%%%%*+:;?%??*%S??SS?*??+;..", " ... :;+*;:::.  .::.:*???????*;:+%%*++??*;++*?%%?**+*SS?*?SS**S#%?*+*+.", " .::...:*%+::...:**+++;;+++?S?*::*?;:+*+++;+?S##%*?+:;+%**%S%?%S*;:;**;.", "..:;++::;?;:.::.;*%%%?*?S##@@@#?+??;.;+*?*++**?%%S%*+:;**+;+%%?%?*;;;?+:", "....:;..:;:..::.;?S##S%SSSS#@#S%?%?;:::;*????????%%%?;:*?+;?S%%SS%*+*+;;", "        .::.   .;%SSSSSSSSS###S??%?;::::::::::::;*?%*;::;;;;++?S%?%S#%*;", "       ..**:.   ;?SSSSSSSSSSSS?*?%?;::::::::::::;*%?*+;;+%S*;:;+*?%????*", "......++;::.    :*%S##SSSSSSS?+*%S%+;::::::::::::*S?;;%#S?%*+*%*?@@S%**%", "...+*;+*:  ...  :+%S##SSSSSS?;;*%##%*++;:::::::::*S*.:?@@%+++?#%?SSS%+**", "...;???*:.....  .;?%#####SS%;. .;?SS%%%*;::::::::+?;..:+**+;:;%%?%?+;:::", ";.. .;;:::.     .;?%#@@###%?+:....;+*?%%+;::::::;**;;.....::..:+?%?*+::.", "..    .:*+.     .;?%#@@@##S%?*+++*?SSSSS?*;;::::+%*;;;:;::...:;;;;;*+:.", "     :.:*+.     .;?%S##@#%?**?%%S#@##SSSS%?;:::;*%?;:..:+;....::.:+;..", "      ....      .:*%S####?++++*?SSSS%????%%?+;+*%%+.   ..    .;;;::.", "                 .+?%##@###SSSS##SS%*;:;;*%S?*?%%*:    .  ...:+??;", "    .. .         .:*%S###@#####@@@@S*;::;+?%%SSS?: .::;++...  ..:..", "   ....;;.        .;*%S##@@###@@@@#?;:::;*?%S%S?;.::;*???;;.:;:. ..", "  ..   ..          .:+?S#@####@@@@%+:::;*%SSS%?+:;*;;+;;;:::+?*.", "                     .:*%S####@@@@S?+***?%%S%??+:+%?:..;+:...;;..", "                       .;?%##@#@@@@#SSSSS%???SS*::;*: .;*:   ..", "                         :+?SS##@#@@@#S?**+?SSS+....... :;:..", "                          .:+*?SS%SS%?;.:*%SSSS*;;;.::.", "                             ..::.....:;*S#SSS%*;;..:::..", "                                 .:;+?%####SSSS*....:::::..", "     ..           .;:.     .:;;++*%S##@@#S%%%%%?;..::::..::...", "     ...         .;**;:    .;?S###@@@@#S?****??*::.:;::..::::::::.", "     .:          .;*??+. ...:*%#@@@@@#S?*****?*;:::;;;:..:::::;;;:::..", "    .::          .:*%%?+:.;++*%##@@@@#S*****?*;:;::;;;:. .:::...:::;::..", "    .::...   ::  ..+?%%%*:;*%S#@@@@#S%?***?%?;:;;..::::...:::.   .......", "    .::::.   :;::;::+?%S%**?%S#@@@@S?**??%%?+::;:.:;:..:::.::.", "   .:::::..  .:;*?*:.+?%%%%%S##@@@#%%%%%S%*;:;;;+;;;:..::. .:.", "   ..::;:..   .:+??*;:+%SSSS##@@@@#%SSS%*;.:;;:;++;::.::...:..", "      :::::.    .:+?*;;?SS%S##@@@@@S?*+:..::;.  .:;;:..:::::.", "      .:;;::.     .:;;;+%SSSSSS%?*+:.   .:::.     .:..::::;;.", "      .:;:::..        ..:;;;;;:.      ......        .::::;;:.", "       .:;::::.                    . .......        .::::;;:.", "         ..:;;:.        ....... ........::.          .:;;:::.", "           .:;:.        .....      ..:....            ..::;.", "            .:::                   .:..                  ...", "             ....                 ..."];
+    const COLS = 72, ROT = 6;
+    const RANK = { ' ': 0, '.': 1, '*': 2, '%': 3, 'S': 4, '#': 5, '@': 6 };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const FR = (navigator.language || '').toLowerCase().startsWith('fr');
+    const local = location.protocol === 'file:';
+    const base = local ? '' : '/';
+    const HOME = { en: base + 'en.html', fr: base + 'index.html' };
+
+    function rotor(th) {
+      const g = Array.from({ length: ROT }, () => Array(COLS).fill(' '));
+      const put = (x, y, c) => {
+        x = Math.round(x); y = Math.round(y);
+        if (y < 0 || y >= ROT || x < 0 || x >= COLS) return;
+        if (RANK[c] >= RANK[g[y][x]]) g[y][x] = c;
+      };
+      const a = -.1, ca = Math.cos(a), sa = Math.sin(a), CX = 31, CY = 2.6, RX = 25, RY = 2.2;
+      const at = (t, s) => { const x = RX * s * Math.cos(t), y = RY * s * Math.sin(t); return [CX + x * ca - y * sa, CY + x * sa + y * ca] };
+      for (let i = 0; i < 140; i++) { const [x, y] = at(i / 140 * Math.PI * 2, 1); put(x, y, '.') }
+      for (let k = 0; k < 2; k++) {
+        for (let i = 0; i <= 70; i++) {
+          const s = i / 70, [x, y] = at(th + k * Math.PI, s);
+          if (s > .15) { put(x, y - 1, '*'); put(x, y + 1, '*') }
+          put(x, y, s < .2 ? '@' : s < .6 ? '#' : s < .9 ? 'S' : '%');
+        }
+      }
+      put(CX, CY, '@');
+      return g.map(r => r.join(''));
+    }
+
+    $('#bod').textContent = PORTRAIT.slice(ROT).join('\n');
+    const rot = $('#rot');
+    const final = 9 / 1.1 * (1 - Math.exp(-1.1 * 6));
+    if (reduce) rot.textContent = rotor(final).join('\n');
+    else {
+      let t0 = null, last = 0;
+      const frame = now => {
+        if (t0 === null) t0 = now;
+        const t = (now - t0) / 1000;
+        if (now - last >= 33 || t >= 6) {
+          last = now;
+          rot.textContent = rotor(9 / 1.1 * (1 - Math.exp(-1.1 * Math.min(t, 6)))).join('\n');
+        }
+        if (t < 6) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+
+    let where = location.pathname;
+    try { where = decodeURIComponent(where) } catch (e) { }
+    if (where.length > 44) where = '...' + where.slice(-41);
+
+    const T = FR ? {
+      sub: '404 // PAGE INTROUVABLE',
+      lines: ["! Opérateur ?! Opéraaateur !", "Signal perdu. La page demandée n'est pas à ces coordonnées!", "Mission échouée... mais ce n'est qu'une 404. Soit le lien est faux, soit la page a été déplacée hors de la zone.", "Mei Ling vous dirait de sauvegarder votre progression. Je n'ai pas d'état, alors on rentre à la base. Continuer ?"],
+      go: ['CONTINUER', 'CONTINUE (EN)']
+    } : {
+      sub: '404 // PAGE NOT FOUND',
+      lines: ["! Operative?! Operaaative!", "Signal lost. The page you requested isn't at these coordinates!", "Mission failed... but it's only a 404. Either the link is wrong or the page was moved out of the zone.", "Mei Ling would tell you to save your progress. I'm stateless, so let's just take you back to base. Continue?"],
+      go: ['CONTINUE', 'CONTINUER (FR)']
+    };
+    document.documentElement.lang = FR ? 'fr' : 'en';
+    $('#sub').textContent = T.sub;
+    const main = FR ? 'fr' : 'en', other = FR ? 'en' : 'fr';
+    const acts = $('#acts');
+    acts.replaceChildren(...[[main, T.go[0], 'p', '1'], [other, T.go[1], '', '2']].map(([l, txt, cls, key]) => {
+      const a = document.createElement('a'), k = document.createElement('span');
+      a.className = 'b ' + cls; a.href = HOME[l];
+      k.className = 'k'; k.textContent = `[${key}]`;
+      a.append(k, txt);
+      return a;
+    }));
+    addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === '1') location.href = HOME[main];
+      else if (e.key === '2') location.href = HOME[other];
+      else if (e.key === 'Enter' || e.key === ' ') fast = true;
+    });
+
+    const codec = $('#codec');
+    let fast = false;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    codec.addEventListener('click', () => { fast = true });
+    async function play() {
+      const rows = T.lines.map(raw => {
+        let alert = raw.startsWith('! ');
+        let text = alert ? raw.slice(2) : raw;
+        const d = document.createElement('div');
+        d.className = 'ln';
+        if (alert) { const m = document.createElement('em'); m.className = 'bang'; m.textContent = '!'; d.append(m) }
+        const b = document.createElement('b');
+        b.textContent = '[ENRIK.AI] ';
+        const sd = document.createElement('span'), sr = document.createElement('span');
+        sd.className = 'd'; sr.className = 'r';
+        const [pre, post] = text.split('PATH');
+        d.append(b, sd, sr);
+        codec.append(d);
+        return { d, sd, sr, text, pre, post };
+      });
+      if (!reduce) await wait(900);
+      for (const r of rows) {
+        r.d.style.visibility = 'visible';
+        r.d.classList.add('cur');
+        fast = false;
+        const full = r.text.replace('PATH', where);
+        if (reduce) { r.sd.textContent = full; r.sr.textContent = '' }
+        else {
+          for (let i = 1; i <= full.length; i++) {
+            r.sd.textContent = full.slice(0, i);
+            r.sr.textContent = full.slice(i);
+            if (fast) { r.sd.textContent = full; r.sr.textContent = ''; break }
+            await wait(16);
+          }
+        }
+        if (r.post !== undefined) {
+          const i = r.pre.length, j = i + where.length;
+          r.sd.textContent = '';
+          const code = document.createElement('code');
+          code.textContent = where;
+          r.sd.append(r.pre, code, r.post);
+        }
+        r.d.classList.remove('cur');
+        if (!reduce) await wait(fast ? 60 : 420);
+      }
+    }
+    play();
+
+    const cross = $('#crosshair'), coords = $('#coords'), root = document.documentElement;
+    addEventListener('mousemove', e => {
+      cross.classList.add('on');
+      root.style.setProperty('--mx', e.clientX + 'px');
+      root.style.setProperty('--my', e.clientY + 'px');
+      coords.textContent = `[ ${String(e.clientX).padStart(4, '0')} , ${String(e.clientY).padStart(4, '0')} ]`;
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => cross.classList.remove('on'));
+  </script>
 </body>
 
 </html>

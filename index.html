@@ -3,572 +3,296 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to Riki's world</title>
-
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23ff2a2a'>%23</text></svg>">
-  <meta property="og:title" content="Enrik Pashaj | Portfolio Informatique">
-  <meta property="og:description" content="Étudiant en Licence Informatique à l'Université d'Artois">
-  <meta property="og:image" content="https://enrik.is-a.dev/assets/dijkstra.png">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Enrik Pashaj | Portfolio informatique</title>
+  <meta name="description"
+    content="Étudiant en licence informatique à l'Université d'Artois, à l'écoute d'opportunités professionnelles.">
+  <meta property="og:title" content="Enrik Pashaj | Portfolio informatique">
+  <meta property="og:description"
+    content="Étudiant en licence informatique à l'Université d'Artois, à l'écoute d'opportunités professionnelles.">
   <meta property="og:url" content="https://enrik.is-a.dev/">
   <meta property="og:type" content="website">
-
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23ff2a2a'>%23</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>try { if (sessionStorage.getItem("boot")) document.documentElement.classList.add("nb"); sessionStorage.setItem("boot", "1") } catch (e) { }</script>
+  <noscript>
+    <style>
+      #boot {
+        display: none
+      }
+
+      .l {
+        opacity: 1
+      }
+
+      html:not(.go) {
+        overflow: auto
+      }
+    </style>
+  </noscript>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <div id="crosshair">
-    <span id="coords-text">[ 0000 , 0000 ]</span>
-    <div id="cursor-reticle"></div>
+  <div id="boot" aria-hidden="true"></div>
+  <div id="crosshair"><span id="coords">[ 0000 , 0000 ]</span>
+    <div id="reticle"></div>
   </div>
-
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="nav-brand">
-        <span>ENRIK PASHAJ <span class="tag-brand">{.DEV}</span></span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#projets">01.PROJETS</a></li>
-        <li><a href="#competences">02.COMPÉTENCES</a></li>
-        <li><a href="#experience">03.EXPÉRIENCE</a></li>
-        <li><a href="#formation">04.FORMATION</a></li>
-        <li><a href="#contact">05.CONTACT</a></li>
-      </ul>
-      <div class="nav-actions">
-        <a href="en.html" class="lang-switch">EN ↗</a>
-
-      </div>
+  <header>
+    <div class="hw">
+      <a class="brand" href="#top"><i data-i="gnubash"></i>enrik.dev</a>
+      <nav><a href="#projets">projets</a><a href="#competences">compétences</a><a href="#experience">expérience</a><a
+          href="#formation">formation</a><a href="#contact">contact</a></nav>
+      <a class="lang" href="en.html" hreflang="en">EN</a>
     </div>
   </header>
-
-  <main class="container">
-    <section class="hero">
-
-
-      <div class="hero-actions">
-
-        <a href="https://github.com/lille-ricky/" class="btn btn-outline" target="_blank">GITHUB ↗</a>
-        <a href="https://www.linkedin.com/in/ricky-tech-savvy/" class="btn btn-outline" target="_blank">LINKEDIN ↗</a>
+  <main>
+    <section id="top" class="win hero">
+      <div class="bar"><span></span><span></span><span></span><em>enrik@lille:~</em></div>
+      <pre class="ph" aria-hidden="true"></pre>
+      <div class="out">
+        <div class="txt">
+          <p class="l" style="--d:1"><b>$</b>whoami</p>
+          <h1 class="l" style="--d:2">Enrik Pashaj</h1>
+          <p class="l m" style="--d:3">> Bienvenue, vous êtes actuellement dans le répertoire de travail d'un étudiant
+            en informatique.<br>> Votre mission, si vous l'acceptez, est d'examiner mon portfolio.</p>
+          <p class="l" style="--d:4"><b>$</b>ls liens/</p>
+          <p class="l acts" style="--d:5"><a class="b p" href="assets/Enrik_Pashaj_CV_stage.pdf" download><svg
+                class="ic" viewBox="0 0 16 16">
+                <path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 14h12" fill="none" stroke="currentColor"
+                  stroke-width="1.6" />
+              </svg>CV</a><a class="b" href="https://github.com/lille-ricky/" target="_blank" rel="noopener"><i
+                data-i="github"></i>GitHub</a><a class="b" href="https://www.linkedin.com/in/ricky-tech-savvy/"
+              target="_blank" rel="noopener"><i data-i="linkedin"></i>LinkedIn</a></p>
+          <div id="codec"></div>
+          <p class="l nokb" style="--d:6"><b>$</b><u class="caret"></u></p>
+          <p class="m kb-only" id="kbintro" hidden>Tape <span class="k">help</span> pour afficher les commandes : help,
+            ls, cd, tree, cat, open, play, cv, codec, clear. Essaie <span class="k">play siam</span> ou <span
+              class="k">play tron</span>.</p>
+          <div id="log" class="kb-only" aria-live="polite"></div>
+          <label class="l pr kb-only" style="--d:7"><b id="ps">~ $</b><input id="cmd" type="text" autocomplete="off"
+              autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="terminal"></label>
+        </div>
       </div>
-
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-label">01 // LOCALISATION</div>
-          <div class="metric-value"> Nord, France</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">02 // DIPLÔME</div>
-          <div class="metric-value">Licence Informatique (L3)</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">03 // HORS-CODE</div>
-          <div class="metric-value">Natation, Cyclisme, Course, Lecture, Warhammer</div>
-        </div>
+      <div id="prog" hidden>
+        <div class="pb"><span>$ <b id="pt"></b></span><span>Ctrl+C · Échap · <button type="button"
+              id="pq">quitter</button></span></div><iframe title="game" allow="fullscreen; autoplay"></iframe>
       </div>
     </section>
-
     <section id="projets">
-      <div class="section-header projects-header">
-        <div>
-          <div class="section-number">01 // PROJETS & DÉVELOPPEMENT</div>
-
-        </div>
-        <div class="carousel-controls">
-          <button type="button" class="btn btn-outline carousel-btn" id="proj-prev" aria-label="Projet précédent">[ &lt;
-            PREV ]</button>
-          <span class="mono carousel-indicator" id="proj-indicator">[ 01 / 03 ]</span>
-          <button type="button" class="btn btn-outline carousel-btn" id="proj-next" aria-label="Projet suivant">[ NEXT
-            &gt; ]</button>
-        </div>
+      <div class="hd">
+        <h2>projets</h2>
+        <div class="ctl"><button class="b" id="prev" aria-label="précédent"><svg class="ic" viewBox="0 0 16 16">
+              <path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            </svg></button><span id="pos">01/05</span><button class="b" id="next" aria-label="suivant"><svg class="ic"
+              viewBox="0 0 16 16">
+              <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            </svg></button></div>
       </div>
-
-      <div class="carousel-viewport">
-        <div class="carousel-track" id="projects-track">
-          <div class="tech-card carousel-slide">
-            <div>
-              <div class="card-header">
-                <span class="card-tag">{ JAVA / SWING }</span>
-                <span class="mono" style="color: var(--text-dim); font-size: 0.75rem;">[0.1]</span>
-              </div>
-              <h3 class="card-title">Memory Game</h3>
-              <p class="card-desc">
-                Un jeu de paires avec les visuels de League of Legends, écrit en Java avec Swing. Il compte les essais
-                et le temps, gère les clics sur les cartes et les actions du menu, et se lance depuis un fichier .jar
-                exécutable.
-              </p>
-              <p class="arch-note">
-                <strong>// ARCH :</strong> Séparation stricte MVC isolant l'état du plateau de la vue Swing, avec
-                chargement des assets en classpath pour une distribution autonome en <code>.jar</code>.
-              </p>
-              <div class="card-media">
-                <img src="assets/memory-game.png" alt="Memory Game preview" onerror="this.style.display='none'">
-              </div>
-            </div>
-            <div>
-              <div class="tech-stack">
-                <span class="tech-item">Java</span>
-                <span class="tech-item">Swing</span>
-                <span class="tech-item">MVC</span>
-                <span class="tech-item">Executable .jar</span>
-              </div>
-              <div>
-                <a href="https://github.com/lille-ricky/Memory-Game-" class="btn btn-outline btn-full" target="_blank">→
-                  { CODE GITHUB }</a>
-              </div>
-            </div>
+      <div id="rail" tabindex="0" role="region" aria-label="projets">
+        <article class="card win">
+          <div class="bar"><span></span><span></span><span></span><em>memory-game.jar</em></div>
+          <div class="bd">
+            <h3>Memory Game</h3>
+            <p>Jeu de paires aux visuels League of Legends, en Java Swing. Compte les essais et le temps, architecture
+              MVC, distribué en .jar exécutable.</p>
+            <div class="tags"><span class="t"><i data-i="openjdk"></i>Java</span><span class="t">Swing</span><span
+                class="t">MVC</span></div>
+            <div class="row"><a class="b" href="https://github.com/lille-ricky/Memory-Game-" target="_blank"
+                rel="noopener"><i data-i="github"></i>Code</a></div>
           </div>
-
-          <div class="tech-card carousel-slide">
-            <div>
-              <div class="card-header">
-                <span class="card-tag">{ JAVA / TERMINAL }</span>
-                <span class="mono" style="color: var(--text-dim); font-size: 0.75rem;">[0.2]</span>
-              </div>
-              <h3 class="card-title">Sokoban Engine</h3>
-              <p class="card-desc">
-                Le classique jeu de caisses, jouable directement dans le terminal : w, a, s et d pour se déplacer, x
-                pour quitter, r pour recommencer. Moteur développé en Java : chargement des niveaux, déplacements et
-                détection des collisions.
-              </p>
-              <p class="arch-note">
-                <strong>// ARCH :</strong> Moteur sans dépendance graphique découplant le parsing ASCII des niveaux de
-                la résolution des poussées en chaîne sur grille 2D.
-              </p>
-              <div class="card-media">
-                <img src="assets/sokoban.png" alt="Sokoban Terminal preview">
-              </div>
-            </div>
-            <div>
-              <div class="tech-stack">
-                <span class="tech-item">Java</span>
-                <span class="tech-item">POO</span>
-                <span class="tech-item">Terminal Engine</span>
-                <span class="tech-item">Collisions</span>
-              </div>
-              <div>
-                <a href="https://github.com/lille-ricky/sokoban" class="btn btn-outline btn-full" target="_blank">→ {
-                  CODE GITHUB }</a>
-              </div>
-            </div>
+        </article>
+        <article class="card win">
+          <div class="bar"><span></span><span></span><span></span><em>sokoban</em></div>
+          <div class="bd">
+            <h3>Sokoban</h3>
+            <p>Jeu de caisses jouable dans le terminal (w a s d, x pour quitter, r pour recommencer). Le moteur Java
+              sépare le parsing ASCII des niveaux de la résolution des poussées.</p>
+            <div class="tags"><span class="t"><i data-i="openjdk"></i>Java</span><span class="t">POO</span></div>
+            <div class="row"><a class="b" href="https://github.com/lille-ricky/sokoban" target="_blank"
+                rel="noopener"><i data-i="github"></i>Code</a></div>
           </div>
-
-          <div class="tech-card carousel-slide">
-            <div>
-              <div class="card-header">
-                <span class="card-tag">{ PYTHON / THEORY }</span>
-                <span class="mono" style="color: var(--text-dim); font-size: 0.75rem;">[0.3]</span>
-              </div>
-              <h3 class="card-title">Plus court chemin</h3>
-              <p class="card-desc">
-                Un rapport de SAE en Python, rédigé en LaTeX. Comparaison de Dijkstra (tas binaire et tas de Fibonacci)
-                avec Bellman-Ford sur les données réelles du réseau de bus Ilévia (Lille).
-              </p>
-              <p class="arch-note">
-                <strong>// ARCH :</strong> Benchmark empirique montrant que le tas binaire surpasse le tas de Fibonacci
-                sur des graphes urbains peu denses malgré une complexité asymptotique inférieure.
-              </p>
-              <div class="card-media">
-                <img src="assets/dijkstra.png" alt="Graphique Dijkstra & Ilévia preview">
-              </div>
-            </div>
-            <div>
-              <div class="tech-stack">
-                <span class="tech-item">Python</span>
-                <span class="tech-item">LaTeX</span>
-                <span class="tech-item">Dijkstra</span>
-                <span class="tech-item">Bellman-Ford</span>
-              </div>
-              <div>
-                <a href="https://github.com/lille-ricky/Plus-court-chemin" class="btn btn-outline btn-full"
-                  target="_blank">→ { Lien vers le rapport }</a>
-              </div>
-            </div>
+        </article>
+        <article class="card win">
+          <div class="bar"><span></span><span></span><span></span><em>plus-court-chemin.pdf</em></div>
+          <div class="bd">
+            <h3>Plus court chemin</h3>
+            <p>Rapport de SAE : Dijkstra (tas binaire et tas de Fibonacci) face à Bellman-Ford sur les données du réseau
+              de bus Ilévia. Le tas binaire l'emporte sur ces graphes peu denses.</p>
+            <div class="tags"><span class="t"><i data-i="python"></i>Python</span><span class="t"><i
+                  data-i="latex"></i>LaTeX</span></div>
+            <div class="row"><a class="b" href="https://github.com/lille-ricky/Plus-court-chemin" target="_blank"
+                rel="noopener"><i data-i="github"></i>Rapport</a></div>
           </div>
-
-          <div class="tech-card carousel-slide">
-            <div>
-              <div class="card-header">
-                <span class="card-tag">{ JAVASCRIPT / CANVAS }</span>
-                <span class="mono" style="color: var(--text-dim); font-size: 0.75rem;">[0.4]</span>
-              </div>
-              <h3 class="card-title">Tron : Ares</h3>
-              <p class="card-desc">
-                Jeu d'arcade Tron en local 2 joueurs développé en JavaScript. Gestion des collisions sur grille, score
-                en temps réel, configuration personnalisée des contrôles et interface néon.
-              </p>
-              <p class="arch-note">
-                <strong>// ARCH :</strong> Boucle de rendu à pas fixe sur grille discrète garantissant une détection
-                déterministe des collisions et un remapping clavier sans latence.
-              </p>
-              <div class="card-media">
-                <img src="assets/tron.jpeg" alt="Aperçu du jeu Tron Ares">
-              </div>
-            </div>
-            <div>
-              <div class="tech-stack">
-                <span class="tech-item">JavaScript</span>
-                <span class="tech-item">HTML5 Canvas</span>
-                <span class="tech-item">2 Joueurs</span>
-                <span class="tech-item">Game Loop</span>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                <button type="button" onclick="openGameModal('https://enrik.is-a.dev/Tron---Ares/', 'TRON_ARES.JS')"
-                  class="btn btn-primary btn-full">▶ { JOUER DEMO }</button>
-                <a href="https://github.com/lille-ricky/Tron---Ares" class="btn btn-outline btn-full" target="_blank">→
-                  { CODE GITHUB }</a>
-              </div>
-            </div>
+        </article>
+        <article class="card win">
+          <div class="bar"><span></span><span></span><span></span><em>tron-ares.js</em></div>
+          <div class="bd">
+            <h3>Tron : Ares</h3>
+            <p>Tron local à 2 joueurs en JavaScript. Collisions sur grille, score en temps réel, contrôles
+              configurables, boucle à pas fixe.</p>
+            <div class="tags"><span class="t"><i data-i="javascript"></i>JavaScript</span><span class="t"><i
+                  data-i="html5"></i>Canvas</span></div>
+            <div class="row"><button class="b p" data-demo="https://enrik.is-a.dev/Tron---Ares/"
+                data-t="Tron : Ares"><svg class="ic" viewBox="0 0 16 16">
+                  <path d="M4 2l10 6-10 6z" fill="currentColor" />
+                </svg>Jouer</button><a class="b" href="https://github.com/lille-ricky/Tron---Ares" target="_blank"
+                rel="noopener"><i data-i="github"></i>Code</a></div>
           </div>
-
-          <div class="tech-card carousel-slide">
-            <div>
-              <div class="card-header">
-                <span class="card-tag">{ JAVASCRIPT / BOARD GAME }</span>
-                <span class="mono" style="color: var(--text-dim); font-size: 0.75rem;">[0.5]</span>
-              </div>
-              <h3 class="card-title">Siam</h3>
-              <p class="card-desc">
-                Adaptation web du jeu de plateau stratégique Siam pour 2 joueurs sur grille 5×5. Gestion des
-                orientations, calcul dynamique des forces de poussée et rendu entièrement piloté par l'état en
-                JavaScript pur.
-              </p>
-              <p class="arch-note">
-                <strong>// ARCH :</strong> État centralisé dans un objet unique <code>S</code> et table de vecteurs
-                <code>DIRS</code> unifiant les 4 directions de poussée sans dupliquer la logique.
-              </p>
-              <div class="card-media">
-                <img src="assets/siam.png" alt="Aperçu du jeu Siam">
-              </div>
-            </div>
-            <div>
-              <div class="tech-stack">
-                <span class="tech-item">JavaScript</span>
-                <span class="tech-item">HTML5 / CSS3</span>
-                <span class="tech-item">2 Joueurs</span>
-                <span class="tech-item">Logique de Grille</span>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                <button type="button" onclick="openGameModal('https://enrik.is-a.dev/Siam/', 'SIAM_ENGINE.JS')"
-                  class="btn btn-primary btn-full">▶ { JOUER DEMO }</button>
-                <a href="https://github.com/lille-ricky/Siam" class="btn btn-outline btn-full" target="_blank">→ { CODE
-                  GITHUB }</a>
-              </div>
-            </div>
+        </article>
+        <article class="card win">
+          <div class="bar"><span></span><span></span><span></span><em>siam.js</em></div>
+          <div class="bd">
+            <h3>Siam</h3>
+            <p>Jeu de plateau Siam à 2 joueurs sur grille 5×5, en JavaScript pur. Orientations, forces de poussée et
+              état centralisé.</p>
+            <div class="tags"><span class="t"><i data-i="javascript"></i>JavaScript</span><span class="t"><i
+                  data-i="css3"></i>HTML / CSS</span></div>
+            <div class="row"><button class="b p" data-demo="https://enrik.is-a.dev/Siam/" data-t="Siam"><svg class="ic"
+                  viewBox="0 0 16 16">
+                  <path d="M4 2l10 6-10 6z" fill="currentColor" />
+                </svg>Jouer</button><a class="b" href="https://github.com/lille-ricky/Siam" target="_blank"
+                rel="noopener"><i data-i="github"></i>Code</a></div>
           </div>
-        </div>
+        </article>
       </div>
-
-      <div class="carousel-dots" id="carousel-dots"></div>
+      <div id="dots"></div>
     </section>
-
     <section id="competences">
-      <div class="section-header">
-        <div class="section-number">02 // COMPÉTENCES TECHNIQUES</div>
-
+      <div class="hd">
+        <h2>compétences</h2>
       </div>
-
-      <div class="skills-grid">
-        <div class="skill-category">
-          <div class="skill-cat-title">02.1 // LANGAGES</div>
-          <ul class="skill-list">
-            <li><strong>Java</strong> (POO, héritage, collections)</li>
-            <li><strong>Python</strong> (Algorithmique & analyse)</li>
-            <li><strong>C</strong> (Structures de données)</li>
-            <li><strong>JavaScript</strong></li>
-          </ul>
+      <div class="sk">
+        <div>
+          <h3>langages</h3>
+          <div class="tags"><span class="t"><i data-i="openjdk"></i>Java</span><span class="t"><i
+                data-i="python"></i>Python</span><span class="t"><i data-i="c"></i>C</span><span class="t"><i
+                data-i="javascript"></i>JavaScript</span></div>
         </div>
-
-        <div class="skill-category">
-          <div class="skill-cat-title">02.2 // DÉVELOPPEMENT WEB</div>
-          <ul class="skill-list">
-            <li><strong>HTML5 & CSS3</strong></li>
-            <li><strong>React</strong></li>
-            <li><strong>Node.js</strong></li>
-            <li><strong>Interfaces Responsives</strong></li>
-          </ul>
+        <div>
+          <h3>web</h3>
+          <div class="tags"><span class="t"><i data-i="html5"></i>HTML5</span><span class="t"><i
+                data-i="css3"></i>CSS3</span><span class="t"><i data-i="react"></i>React</span><span class="t"><i
+                data-i="nodedotjs"></i>Node.js</span></div>
         </div>
-
-        <div class="skill-category">
-          <div class="skill-cat-title">02.3 // BASES DE DONNÉES</div>
-          <ul class="skill-list">
-            <li><strong>PostgreSQL</strong></li>
-            <li><strong>Modélisation MCD / MLD</strong></li>
-            <li><strong>Requêtes SQL & Jointures</strong></li>
-            <li><strong>FileZilla</strong></li>
-          </ul>
+        <div>
+          <h3>données</h3>
+          <div class="tags"><span class="t"><i data-i="postgresql"></i>PostgreSQL</span><span class="t">MCD /
+              MLD</span><span class="t">SQL</span></div>
         </div>
-
-        <div class="skill-category">
-          <div class="skill-cat-title">02.4 // SYSTÈMES & OUTILS</div>
-          <ul class="skill-list">
-            <li><strong>UNIX / Linux Shell</strong> (Scripting, Processus)</li>
-            <li><strong>Docker</strong></li>
-            <li><strong>Git & GitHub</strong></li>
-            <li><strong>Excel & LibreOffice Calc</strong></li>
-          </ul>
+        <div>
+          <h3>systèmes</h3>
+          <div class="tags"><span class="t"><i data-i="gnubash"></i>Shell</span><span class="t"><i
+                data-i="linux"></i>Linux</span><span class="t"><i data-i="docker"></i>Docker</span><span class="t"><i
+                data-i="git"></i>Git</span></div>
         </div>
       </div>
     </section>
-
     <section id="experience">
-      <div class="section-header">
-        <div class="section-number">03 // EXPÉRIENCE PROFESSIONNELLE</div>
-
+      <div class="hd">
+        <h2>expérience</h2>
       </div>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <div>
-              <span class="timeline-role">Équipier polyvalent</span> — <span class="timeline-company">Carrefour City,
-                Faches-Thumesnil</span>
-            </div>
-            <div class="timeline-date">Avril 2023 – Présent</div>
+      <div class="log">
+        <article class="win">
+          <div class="bar"><span></span><span></span><span></span><em>carrefour-city.log</em></div>
+          <div class="bd">
+            <h3>Équipier polyvalent</h3><span class="co">Carrefour City, Faches-Thumesnil</span><time>Avr. 2023 –
+              présent</time>
+            <p>Caisse, stock et contrôle des DLC, boulangerie, formation des nouveaux équipiers. Responsable colis
+              Mondial Relay, Colis Privé et GLS.</p>
           </div>
-          <div class="timeline-body">
-            <ul>
-              <li>Encaissement, réapprovisionnement du stock et contrôle des factures fournisseur.</li>
-              <li>Gestion du stock : réception, inventaire et contrôle des DLC/DLUO.</li>
-              <li>Formation des nouveaux équipiers et gestion des commandes de marchandises.</li>
-              <li>Secteur boulangerie : préparation, cuisson et mise en rayon.</li>
-              <li>Responsable colis Mondial Relay / Colis Prive / GLS : Inventaire, Approvision du stock, Distribution.
-              </li>
-            </ul>
+        </article>
+        <article class="win">
+          <div class="bar"><span></span><span></span><span></span><em>just-eat.log</em></div>
+          <div class="bd">
+            <h3>Livreur et capitaine d'équipe</h3><span class="co">Just Eat France</span><time>Mai 2021 – janv.
+              2023</time>
+            <p>Livraisons en autonomie. Promu capitaine d'équipe en mars 2022 : formation des livreurs et ateliers de
+              maintenance vélo.</p>
           </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <div>
-              <span class="timeline-role">Livreur & Capitaine d'équipe</span> — <span class="timeline-company">Just Eat
-                France</span>
-            </div>
-            <div class="timeline-date">Mai 2021 – Janvier 2023</div>
+        </article>
+        <article class="win">
+          <div class="bar"><span></span><span></span><span></span><em>tsf-translation.log</em></div>
+          <div class="bd">
+            <h3>Traducteur bénévole</h3><span class="co">Traducteurs Sans Frontières</span><time>Bénévolat</time>
+            <p>Contenus humanitaires, éducatifs et médicaux traduits entre anglais, français, italien, bulgare et
+              albanais.</p>
           </div>
-          <div class="timeline-body">
-            <ul>
-              <li>Livraisons de commandes en autonomie, gestion des trajets et respect des délais.</li>
-              <li>Promu Capitaine d'équipe (mars 2022) : accueil et formation des nouveaux livreurs.</li>
-              <li>Animateur d'ateliers internes pour le dépannage et la maintenance de vélos.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <div>
-              <span class="timeline-role">Traducteur bénévole (5 langues)</span> — <span
-                class="timeline-company">Traducteurs Sans Frontières (TWB)</span>
-            </div>
-            <div class="timeline-date">Bénévolat</div>
-          </div>
-          <div class="timeline-body">
-            <ul>
-              <li>
-                Traduction et révision de contenus humanitaires, éducatifs et médicaux en
-                <strong><span class="fi fi-gb"></span> anglais</strong>,
-                <strong><span class="fi fi-fr"></span> français</strong>,
-                <strong><span class="fi fi-it"></span> italien</strong>,
-                <strong><span class="fi fi-bg"></span> bulgare</strong> et
-                <strong><span class="fi fi-al"></span> albanais</strong>.
-              </li>
-              <li>Adaptation terminologique et respect des contraintes culturelles et linguistiques des organisations
-                partenaires.</li>
-            </ul>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
-
     <section id="formation">
-      <div class="section-header">
-        <div class="section-number">04 // PARCOURS ACADÉMIQUE</div>
-        <h2 class="section-title">Formation & Certifications</h2>
+      <div class="hd">
+        <h2>formation</h2>
       </div>
-
-      <div class="timeline-item">
-        <div class="timeline-header">
-          <div>
-            <span class="timeline-role">Licence Informatique (L3)</span> — <span class="timeline-company">Université
-              d'Artois, Lens</span>
+      <div class="log one">
+        <article class="win">
+          <div class="bar"><span></span><span></span><span></span><em>licence-l3.edu</em></div>
+          <div class="bd">
+            <h3>Licence Informatique (L3)</h3><span class="co">Université d'Artois, Lens</span><time>Sept. 2024 –
+              présent</time>
+            <p>UNIX, POO en Java, bases de données, programmation web, algorithmique en Python et C.</p>
+            <p>Certification CLES Anglais B2, février 2025</p>
           </div>
-          <div class="timeline-date">Septembre 2024 – Présent</div>
-        </div>
-        <div class="timeline-body">
-          <p style="margin-bottom: 0.75rem;">Faculté des Sciences Jean Perrin. Modules clés :</p>
-          <ul>
-            <li><strong>UNIX :</strong> Programmation shell, gestion de fichiers et de processus.</li>
-            <li><strong>POO (Java) :</strong> Hiérarchies de classes, héritage, classes abstraites, collections typées.
-            </li>
-            <li><strong>Bases de données :</strong> PostgreSQL, MCD, MLD, requêtes SQL.</li>
-            <li><strong>Programmation Web :</strong> HTML, CSS, JavaScript, React.</li>
-            <li><strong>Algorithmique :</strong> Structures de données et complexité en Python et C.</li>
-          </ul>
-          <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-dim);" class="mono">
-            <span class="card-tag">{ CERTIFICATION }</span> <strong>CLES Anglais B2</strong> — Université d'Artois
-            (Février 2025)
-          </div>
-        </div>
+        </article>
       </div>
     </section>
-
     <section id="contact">
-      <div class="section-header">
-        <div class="section-number">05 // INFORMATIONS & CONTACT</div>
-        <h2 class="section-title">À Propos & Contact</h2>
+      <div class="hd">
+        <h2>contact</h2>
       </div>
-
-      <div class="grid-2">
-        <div class="tech-card">
-          <div>
-            <div class="card-header">
-              <span class="card-tag">{ HORS-CODE & LECTURE }</span>
-            </div>
-            <h3 class="card-title">Discipline, Endurance & Lecture</h3>
-            <p class="card-desc" style="font-style: italic; margin-bottom: 1rem;">
-              "Je nage, je pédale, je cours et je lis. Passionné par les classiques et l'histoire (récemment marqué par
-              <em>Le Siège de Malte</em>), grand fan de Tom Clancy (mon préféré étant <em>À la poursuite d'Octobre
-                Rouge</em>), je viens de terminer <em>Le Seigneur des Anneaux : La Communauté de l'Anneau</em> et j'ai
-              hâte de lire la suite. Hermann Hesse et sa vision de l'existentialisme ont aussi profondément changé ma
-              perspective, <em>Siddhartha</em> et <em>Le Loup des steppes</em> restant mes favoris de tous les temps."
-            </p>
-            <a href="https://www.goodreads.com/user/show/195816372?ref=nav_profile_l" class="btn btn-outline"
-              target="_blank" style="margin-top: 0.5rem;">[ PROFIL GOODREADS ↗ ]</a>
-          </div>
-          <div style="margin-top: 1.5rem;">
-            <div class="skill-cat-title" style="margin-bottom: 0.5rem;">LANGUES & PERMIS</div>
-            <div class="mono" style="font-size: 0.85rem; color: var(--text-muted);">
-              • Anglais : C1<br>
-              • Italien : B2 (compréhension), B1 (écrit), B2 (oral)<br>
-              • Espagnol : B2 (compréhension), A2 (écrit), B1 (oral)<br>
-              • Permis B
-            </div>
-          </div>
+      <div class="win ct">
+        <div>
+          <div class="row"><button class="b p" id="mail" data-m="epashaj19@gmail.com" data-ok="Copié"><i
+                data-i="gmail"></i><span>epashaj19@gmail.com</span></button></div>
+          <div class="row" style="margin-top:.6rem"><a class="b" href="https://www.linkedin.com/in/ricky-tech-savvy/"
+              target="_blank" rel="noopener"><i data-i="linkedin"></i>LinkedIn</a><a class="b"
+              href="https://github.com/lille-ricky/" target="_blank" rel="noopener"><i data-i="github"></i>GitHub</a><a
+              class="b" href="https://www.goodreads.com/user/show/195816372?ref=nav_profile_l" target="_blank"
+              rel="noopener"><i data-i="goodreads"></i>Goodreads</a></div>
         </div>
-
-        <div class="tech-card" style="justify-content: space-between;">
-          <div>
-            <div class="card-header">
-              <span class="card-tag">{ CONTACT }</span>
-            </div>
-            <h3 class="card-title">Prise de contact</h3>
-            <p class="card-desc">
-              Basé près de Lille. N'hésitez pas à me contacter par mail pour tout renseignement à votre besoin :)
-            </p>
-            <div style="margin: 1.5rem 0;">
-              <div class="metric-label">EMAIL DIRECT</div>
-              <a href="javascript:void(0)" onclick="copyEmail('epashaj19@gmail.com')" class="mono"
-                style="font-size: 1.1rem; color: var(--accent-red); text-decoration: none; font-weight: 700;">epashaj19@gmail.com
-                ⧉</a>
-            </div>
-          </div>
-          <div class="hero-actions" style="margin-bottom: 0;">
-            <a href="https://www.linkedin.com/in/ricky-tech-savvy/" class="btn btn-outline" target="_blank">LINKEDIN
-              ↗</a>
-            <a href="https://github.com/lille-ricky/" class="btn btn-outline" target="_blank">GITHUB ↗</a>
-            <a href="https://www.goodreads.com/user/show/195816372?ref=nav_profile_l" class="btn btn-outline"
-              target="_blank">GOODREADS ↗</a>
-          </div>
+        <div>
+          <h3>langues</h3>
+          <ul>
+            <li>Anglais C1</li>
+            <li>Italien B2</li>
+            <li>Espagnol B2</li>
+            <li>Permis B</li>
+          </ul>
+          <h3 style="margin-top:1rem">hors code</h3>
+          <ul>
+            <li>Natation, cyclisme, course, lecture, Warhammer</li>
+          </ul>
         </div>
       </div>
+      <blockquote class="qt">
+        <p>Le savoir peut se transmettre, mais pas la sagesse.</p><cite>Hermann Hesse, Siddhartha</cite>
+      </blockquote>
     </section>
   </main>
-
   <footer>
-    <div class="container footer-content">
-      <div>
-        <span class="mono" style="color: var(--accent-red); font-weight: 700;">ENRIK PASHAJ</span> © <span
-          id="current-year">2026</span>. Tous droits
-        réservés.
-      </div>
-      <ul class="footer-links">
-
-        <li><a href="https://github.com/lille-ricky/" target="_blank">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/ricky-tech-savvy/" target="_blank">LinkedIn</a></li>
-        <li><a href="https://www.goodreads.com/user/show/195816372?ref=nav_profile_l" target="_blank">Goodreads</a></li>
-        <li><a href="javascript:void(0)" onclick="openLegalModal()">Mentions légales & Confidentialité</a></li>
-      </ul>
-    </div>
+    <div><span>© <span id="y">2026</span> Enrik Pashaj</span><button id="open-legal">Mentions légales</button></div>
   </footer>
-
-  <div id="toast" class="copy-toast">[ EMAIL COPIÉ DANS LE PRESSE-PAPIER ! ]</div>
-
-  <div id="game-modal" class="game-modal" onclick="closeGameModal()">
-    <div class="game-modal-content" onclick="event.stopPropagation()">
-      <div class="game-modal-header">
-        <span id="game-modal-title" class="mono" style="color: var(--accent-red); font-weight: 700;">[ EXECUTING //
-          GAME.JS ]</span>
-        <button type="button" onclick="closeGameModal()" class="btn btn-outline"
-          style="padding: 0.35rem 0.85rem; font-size: 0.78rem;">[ ESC / FERMER ✕ ]</button>
-      </div>
-      <div class="game-frame-wrapper">
-        <iframe id="game-frame" src="" title="Interactive Game" frameborder="0" allowfullscreen></iframe>
-      </div>
+  <dialog id="demo">
+    <div class="bar"><span id="demo-t"></span><button class="b" data-close>Fermer</button></div><iframe title="demo"
+      allowfullscreen></iframe>
+  </dialog>
+  <dialog id="legal">
+    <div class="bar"><span>Mentions légales</span><button class="b" data-close>Fermer</button></div>
+    <div class="lg">
+      <p><b>Éditeur</b> Enrik Pashaj, portfolio personnel non commercial, près de Lille. Contact : epashaj19@gmail.com.
+      </p>
+      <p><b>Hébergement</b> GitHub Pages, GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.</p>
+      <p><b>Données</b> Aucun cookie, aucun outil d'analyse, aucune donnée collectée. Les polices et icônes sont
+        chargées depuis Google Fonts et jsDelivr, qui peuvent recevoir votre adresse IP.</p>
+      <p><b>Propriété</b> Code et contenu © Enrik Pashaj. League of Legends et Siam appartiennent à leurs propriétaires.
+      </p>
     </div>
-  </div>
-
-  <div id="legal-modal" class="legal-modal" onclick="closeLegalModal()">
-    <div class="legal-modal-content" onclick="event.stopPropagation()">
-      <div class="legal-modal-header">
-        <span class="mono" style="color: var(--accent-red); font-weight: 700;">[ LCEN // MENTIONS_LÉGALES & RGPD
-          ]</span>
-        <button type="button" onclick="closeLegalModal()" class="btn btn-outline"
-          style="padding: 0.35rem 0.85rem; font-size: 0.78rem;">[ ESC / FERMER ✕ ]</button>
-      </div>
-      <div class="legal-modal-body">
-        <div class="legal-block">
-          <h4>01 // ÉDITEUR DU SITE (LCEN)</h4>
-          <p>
-            Ce site est un portfolio personnel non commercial édité par <strong>Enrik Pashaj</strong>, résidant près de
-            Lille, France.<br>
-            Contact direct : <a href="mailto:epashaj19@gmail.com">epashaj19@gmail.com</a>.
-          </p>
-        </div>
-
-        <div class="legal-block">
-          <h4>02 // HÉBERGEMENT</h4>
-          <p>
-            Hébergé via <strong>GitHub Pages</strong> — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107,
-            États-Unis.
-          </p>
-        </div>
-
-        <div class="legal-block">
-          <h4>03 // POLITIQUE DE CONFIDENTIALITÉ & COOKIES (RGPD)</h4>
-          <p>
-            <strong>Zéro cookie & zéro traçage :</strong> Ce site n'utilise aucun cookie publicitaire, aucun outil
-            d'analyse d'audience (analytics) et ne collecte, ne stocke ni ne revend aucune donnée personnelle.
-          </p>
-          <p style="margin-top: 0.5rem;">
-            <strong>Ressources externes :</strong> Pour l'affichage des polices et des icônes, votre navigateur établit
-            une connexion technique directe avec Google Fonts (<code>fonts.googleapis.com</code>) et jsDelivr
-            (<code>cdn.jsdelivr.net</code>), susceptibles de recevoir votre adresse IP dans le cadre standard du
-            protocole HTTP.
-          </p>
-        </div>
-
-        <div class="legal-block">
-          <h4>04 // PROPRIÉTÉ INTELLECTUELLE</h4>
-          <p>
-            Le code source et l'architecture de ce portfolio sont protégés par le droit d'auteur (© Enrik Pashaj). Les
-            illustrations issues de projets académiques (<em>League of Legends</em>, <em>Siam</em>) demeurent la
-            propriété de leurs éditeurs respectifs et sont utilisées uniquement à des fins pédagogiques et non
-            commerciales.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js?v=4"></script>
-
+  </dialog>
+  <script src="script.js"></script>
 </body>
 
 </html>
