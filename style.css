@@ -1269,3 +1269,35 @@ html.kb .hero.running {
         top: 44%
     }
 }
+
+.dos {
+    display: grid;
+    gap: .2rem;
+    margin: 0
+}
+
+.dos>div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: .75rem
+}
+
+.dos dt {
+    color: var(--mut);
+    font-size: 12px;
+    letter-spacing: .06em;
+    padding-top: .12rem
+}
+
+.dos dd {
+    margin: 0;
+    color: var(--tx);
+    overflow-wrap: anywhere
+}
+
+@media (max-width: 520px) {
+    .dos>div {
+        grid-template-columns: 4.6rem minmax(0, 1fr);
+        gap: .5rem
+    }
+}

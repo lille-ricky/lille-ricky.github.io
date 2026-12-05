@@ -99,7 +99,8 @@ if (kb) {
     d: 1, ch: {
       [PD]: { d: 1, ch: projects },
       [LD]: { d: 1, ch: { github: { t: 'link', v: social('github.com') }, linkedin: { t: 'link', v: social('linkedin.com') }, goodreads: { t: 'link', v: social('goodreads.com') } } },
-      'email.txt': { t: 'text', v: $('#mail').dataset.m }
+      'email.txt': { t: 'text', v: $('#mail').dataset.m },
+      'dossier.txt': { t: 'text', v: $$('.dos > div').map(r => r.children[0].textContent.padEnd(10) + r.children[1].textContent).join('\n') }
     }
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -304,11 +305,11 @@ const D = isFr ? {
     wait: { say: ["Pas du tout, vous arrivez à l'heure, Opérateur.", "Passons aux choses sérieuses."], next: 'hub' },
     projects: { say: ["Cinq opérations au dossier : Memory Game et Sokoban en Java, un rapport de plus court chemin en Python et LaTeX, et deux jeux en JavaScript, Tron et Siam.", K("Les deux jeux se lancent directement dans ce terminal : tapez play siam ou play tron une fois la transmission terminée. Chaque dossier de ~/projets mène à sa page GitHub.", "Les deux jeux sont jouables : touchez Jouer sur leur carte, plus bas. Chaque projet renvoie à sa page GitHub.")], next: 'hub' },
     skills: { say: ["L'arme principale : Java, appuyé par Python, C et JavaScript.", "Côté web : HTML, CSS, React et Node.js. Données : PostgreSQL et SQL. Systèmes : Linux, shell, Docker et Git."], next: 'hub' },
-    exp: { say: ["Avant ça : Carrefour City depuis avril 2023, et Just Eat France de mai 2021 à janvier 2023, où il est devenu capitaine d'équipe en mars 2022.", "Il a aussi traduit bénévolement pour Traducteurs Sans Frontières (à ne pas confondre avec Militaires Sans Frontiéres heh, je ne suis pas Big Boss), en cinq langues. Niveau d'anglais : C1."], next: 'hub' },
+    exp: { say: ["Avant ça : Carrefour City depuis avril 2023, et Just Eat France de mai 2021 à janvier 2023, où il est devenu capitaine d'équipe en mars 2022.", "Il a aussi traduit bénévolement pour Traducteurs Sans Frontières (à ne pas confondre avec Militaires Sans Frontiéres heh, je ne suis pas Big Boss), en cinq langues. Niveau d'anglais : C1, auto-évalué."], next: 'hub' },
     contact: { say: ["Point d'extraction : GitHub, LinkedIn et l'adresse e-mail se trouvent dans la section contact, en bas de page.", "Enrik est à l'écoute d'opportunités professionnelles en informatique. Un message ne restera pas sans réponse."], next: 'hub' },
     off: { say: ["En dehors du service ? Oh, vous avez ouvert le dossier que j'espérais.", "Je vous préviens : j'ai tendance à radoter. C'est un truc d'Otacon."], next: 'duty' },
     real: { say: ["Test légitime. Je suis un script qui tourne dans votre navigateur : pas de serveur, pas de modèle de langage, juste du HTML, du CSS et du JavaScript écrits par moi euh, Enrik je veux dire.", "Chaque réplique a été écrite à la main. Si je lui ressemble un peu, c'est voulu."], next: 'personal' },
-    langs: { say: ["Au dossier : anglais C1, italien B2, espagnol B2. En tant que traducteur bénévole, il a aussi travaillé entre l'anglais, le français, l'italien, le bulgare et l'albanais."], next: 'personal' },
+    langs: { say: ["Au dossier : anglais C1 (auto-évalué), italien B2, espagnol B2. En tant que traducteur bénévole, il a aussi travaillé entre l'anglais, le français, l'italien, le bulgare et l'albanais."], next: 'personal' },
     hire: { say: ["Trois arguments. Un : des projets qui tournent vraiment, dont deux jouables sur cette page. Deux : il a travaillé en parallèle de ses études, en commerce et en livraison, et il est devenu capitaine d'équipe chez Just Eat France. Trois : cinq langues au dossier, utile dans une équipe internationale."], next: 'personal' },
     weak: { say: ["! Point faible ?! C'est le bruit d'un piège d'entretien, Opérateur.", "Mon briefing ne couvre que le dossier public, je ne peux pas parler de ses points faibles.", "Demandez-le-lui en personne. Il est à l'écoute d'opportunités : la ligne est ouverte pour un entretien."], next: 'personal' },
     sleep: { say: ["Négatif. Je vis dans l'onglet de votre navigateur. Fermez-le et je disparais jusqu'à votre prochaine session.", "Pas de cookies ni de pistage non plus : les mentions légales le disent.", "Mei Ling me conseillerait de sauvegarder ma progression. Je n'ai aucune progression à sauvegarder : je n'ai pas d'état."], next: 'personal' },
@@ -343,11 +344,11 @@ const D = isFr ? {
     wait: { say: ["Not at all, you're right on schedule, Operative.", "Now, to business."], next: 'hub' },
     projects: { say: ["Five operations on file: Memory Game and Sokoban in Java, a shortest-path report in Python and LaTeX, and two JavaScript games, Tron and Siam.", K("Both games run right here in this terminal: type play siam or play tron once we're done. Every folder in ~/projects leads to its GitHub page.", "Both games are playable: tap Play on their card further down. Every project links to its GitHub page.")], next: 'hub' },
     skills: { say: ["Main weapon: Java, backed by Python, C and JavaScript.", "On the web side: HTML, CSS, React and Node.js. Data: PostgreSQL and SQL. Systems: Linux, shell, Docker and Git."], next: 'hub' },
-    exp: { say: ["Before this: Carrefour City since April 2023, and Just Eat France from May 2021 to January 2023, where he made team captain in March 2022.", "He also volunteered as a translator for Translators Without Borders (not to be confused with the Army Without Borders haha), in five languages. English level: C1."], next: 'hub' },
+    exp: { say: ["Before this: Carrefour City since April 2023, and Just Eat France from May 2021 to January 2023, where he made team captain in March 2022.", "He also volunteered as a translator for Translators Without Borders (not to be confused with the Army Without Borders haha), in five languages. English level: C1, self-assessed."], next: 'hub' },
     contact: { say: ["Extraction point: GitHub, LinkedIn and the email address are all in the contact section at the bottom of the page.", "Enrik is on the lookout for professional opportunities in computer science. A message won't go unanswered."], next: 'hub' },
     off: { say: ["Off duty? Oh, you've opened the file I was hoping you'd open.", "Fair warning: I tend to ramble. It's an Otacon thing."], next: 'duty' },
     real: { say: ["Fair test. I'm a script running in your browser: no server, no language model, just HTML, CSS and JavaScript that I, uh, Enrik, wrote himself.", "Every line I say was written by hand. If I sound a bit like him, that's by design."], next: 'personal' },
-    langs: { say: ["On file: English C1, Italian B2, Spanish B2. As a volunteer translator he has also worked between English, French, Italian, Bulgarian and Albanian."], next: 'personal' },
+    langs: { say: ["On file: English C1 (self-assessed), Italian B2, Spanish B2. As a volunteer translator he has also worked between English, French, Italian, Bulgarian and Albanian."], next: 'personal' },
     hire: { say: ["Three arguments. One: projects that actually run, two of them playable on this page. Two: he worked alongside his studies, in retail and delivery, and made team captain at Just Eat France. Three: five languages on file, handy in an international team."], next: 'personal' },
     weak: { say: ["! Weakness?! That's the sound of an interview trap, Operative.", "My briefing only covers the public file, so I can't speak for his weak points.", "Ask him in person. He's open to professional opportunities, so the interview line is open."], next: 'personal' },
     sleep: { say: ["Negative. I live in your browser tab. Close it and I'm gone until your next session.", "No cookies and no tracking either: the legal notice says so.", "Mei Ling would tell me to save my progress. I have no progress to save: I'm stateless."], next: 'personal' },
@@ -549,7 +550,7 @@ function finish() {
   finished = true;
   root.classList.add('go');
   decode();
-  setTimeout(autoCodec, 1500);
+  setTimeout(autoCodec, 2800);
   boot.classList.add('off');
   boot.addEventListener('transitionend', () => boot.remove(), { once: true });
   setTimeout(() => boot.remove(), 900);
